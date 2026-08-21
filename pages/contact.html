@@ -241,26 +241,44 @@
 </div>
 
 <div class="grid grid-square">
-    <!-- Added contact-card-centered class below -->
     <div class="card contact-card-centered">
       <span class="eyebrow">Text</span>
-      <h3>(813) 434-3489</h3>
-      <a class="button" href="sms:+18134343489">Text Now</a>
+      <h3 id="hl-phone-text">Loading&hellip;</h3>
+      <a class="button" id="hl-sms-link" href="#">Text Now</a>
     </div>
 
-    <!-- Added contact-card-centered class below -->
     <div class="card contact-card-centered">
       <span class="eyebrow">Call (and leave a message)</span>
-      <h3>(813) 434-3489</h3>
-      <a class="button" href="tel:+18134343489">Call Now</a>
+      <h3 id="hl-phone-call">Loading&hellip;</h3>
+      <a class="button" id="hl-tel-link" href="#">Call Now</a>
     </div>
 
-    <!-- Added contact-card-centered class below -->
     <div class="card contact-card-centered">
       <span class="eyebrow">Email</span>
-      <h3>HandyLadyLLC@gmail.com</h3>
-      <a class="button" href="mailto:HandyLadyLLC@gmail.com">Send an Email</a>
+      <h3 id="hl-email-text">Loading&hellip;</h3>
+      <a class="button" id="hl-mailto-link" href="#">Send an Email</a>
     </div>
+  </div>
+
+  <script>
+    (function() {
+      var phoneParts = ["813", "434", "3489"];
+      var phoneDisplay = "(" + phoneParts[0] + ") " + phoneParts[1] + "-" + phoneParts[2];
+      var phoneDigits = phoneParts.join("");
+
+      document.getElementById("hl-phone-text").textContent = phoneDisplay;
+      document.getElementById("hl-phone-call").textContent = phoneDisplay;
+      document.getElementById("hl-sms-link").href = "sms:+1" + phoneDigits;
+      document.getElementById("hl-tel-link").href = "tel:+1" + phoneDigits;
+
+      var eUser = ["H","a","n","d","y","L","a","d","y","L","L","C"].join("");
+      var eDomain = ["g","m","a","i","l",".","c","o","m"].join("");
+      var email = eUser + "@" + eDomain;
+
+      document.getElementById("hl-email-text").textContent = email;
+      document.getElementById("hl-mailto-link").href = "mailto:" + email;
+    })();
+  </script>
 
   </div>
 </div>
