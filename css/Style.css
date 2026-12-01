@@ -21,7 +21,7 @@
 
   /* type */
   --font-display: "Fraunces", Georgia, serif;
-  --font-body: "Atkinson Hyperlegible", "Work Sans", Arial, Helvetica, sans-serif;
+  --font-body: "Work Sans", Arial, Helvetica, sans-serif;
   --font-mono: "IBM Plex Mono", "Courier New", monospace;
 
   /* layout */
@@ -87,11 +87,12 @@ p {
 }
 
 nav {
-  max-width: var(--max);
+  max-width: 1240px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 12px;
   padding: 14px 24px;
 }
 
@@ -104,6 +105,7 @@ nav {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.2rem;
+  flex: none;
 }
 
 .brand img { width: auto; border-radius: 6px; }
@@ -131,6 +133,15 @@ nav {
   line-height: 1.4;
   padding: 8px 12px;
   border-radius: 6px;
+  white-space: nowrap;
+}
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex: none;
 }
 
 .nav-links a:hover {
@@ -155,9 +166,9 @@ nav {
   cursor: pointer;
 }
 
-/* The row of links no longer fits below about 1000px: the button wraps
-   and crowds the logo. Use the phone menu from there down. */
-@media (max-width: 999px) {
+/* Full link row plus the phone number needs about 1250px. Below that,
+   keep the phone link beside the menu button. */
+@media (max-width: 1249px) {
   .nav-toggle { display: block; }
   .nav-links {
     display: none;
@@ -173,6 +184,11 @@ nav {
   }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 12px 10px; }
+}
+
+@media (min-width: 1250px) {
+  .nav-links { margin-left: auto; }
+  .nav-end { margin-left: 8px; }
 }
 
 /* ==========================================================================
@@ -392,6 +408,7 @@ details.faq-item summary {
 }
 details.faq-item summary::marker { color: var(--brand); }
 details.faq-item p { margin-top: 12px; color: var(--ink-soft); }
+details.faq-item .tag-list { margin-top: 14px; }
 
 /* gallery */
 .gallery-empty {
@@ -428,6 +445,160 @@ details.faq-item p { margin-top: 12px; color: var(--ink-soft); }
   padding: 10px 16px;
   border-radius: 0 8px 8px 0;
   margin-top: 18px;
+}
+
+/* homepage first screen */
+.hero.hero-home {
+  display: block;
+  text-align: center;
+  padding-top: 36px;
+  padding-bottom: 20px;
+}
+.hero-services {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px auto 16px;
+  padding: 0;
+  max-width: 40rem;
+}
+.hero-services li {
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--brand);
+  padding: 5px 12px;
+  border-radius: 100px;
+}
+.hero-home .hero-area,
+.hero-home .hero-rate {
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--ink-soft);
+}
+.hero-home .hero-rate {
+  font-size: 1.15rem;
+}
+.hero-home .hero-rate strong {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* phone number, filled in by js/main.js */
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.phone-link:hover { color: var(--amber); }
+.phone-icon { width: 18px; height: 18px; flex: none; }
+.phone-slot-header .phone-link {
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.phone-slot-header .phone-link:hover { background: var(--line-soft); }
+.phone-fallback {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.phone-slot-footer .phone-link {
+  color: var(--brand);
+  font-weight: 700;
+  padding: 2px 4px;
+}
+.phone-slot-footer .phone-link:hover {
+  color: var(--amber);
+  background: transparent;
+}
+
+/* Narrow phones: icon only, same size as the menu button. */
+@media (max-width: 539px) {
+  .phone-slot-header .phone-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .phone-slot-header .phone-link,
+  .nav-end > .phone-fallback {
+    background: var(--surface-alt);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 10px;
+    min-width: 42px;
+    min-height: 40px;
+    justify-content: center;
+  }
+  .phone-slot-header .phone-link:hover,
+  .nav-end > .phone-fallback:hover {
+    color: var(--amber);
+    background: var(--line-soft);
+  }
+}
+
+.review-block {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 28px;
+  padding-bottom: 32px;
+}
+.review-block p {
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--ink-soft);
+}
+a.review-qr-link {
+  display: block;
+  width: max-content;
+  margin: 18px auto 0;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 12px;
+  line-height: 0;
+}
+a.review-qr-link:hover { color: inherit; }
+.review-qr {
+  width: 160px;
+  height: 160px;
+  display: block;
+}
+footer a.button,
+.review-block a.button {
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+footer a.button:hover,
+.review-block a.button:hover {
+  color: #ffffff;
+  background: var(--brand-deep);
+}
+
+.strip-note {
+  text-align: center;
+  color: #E2D6F7;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 62ch;
 }
 
 /* footer */
