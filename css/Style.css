@@ -108,7 +108,9 @@ nav {
   flex: none;
 }
 
+.brand picture { display: contents; }
 .brand img { width: auto; border-radius: 6px; }
+.hero-art picture { display: block; }
 .brand .logo-mark { height: 46px; }
 .brand .logo-name { height: 42px; margin-left: 4px; }
 @media (min-width: 761px) {

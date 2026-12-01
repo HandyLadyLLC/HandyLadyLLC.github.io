@@ -1,5 +1,12 @@
 // Handy Lady LLC — small site behaviors, no dependencies
 
+function pageSlug(path) {
+  var clean = (path || "").split("?")[0].split("#")[0];
+  clean = clean.replace(/\/index\.html$/, "").replace(/\/+$/, "");
+  var parts = clean.split("/");
+  return parts[parts.length - 1] || "";
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   var toggle = document.querySelector(".nav-toggle");
   var links = document.querySelector(".nav-links");
@@ -9,11 +16,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  var here = window.location.pathname.split("/").pop() || "index.html";
+  var here = pageSlug(window.location.pathname);
   document.querySelectorAll(".nav-links a").forEach(function (a) {
-    var href = a.getAttribute("href") || "";
-    var file = href.split("/").pop();
-    if (file === here) a.classList.add("active");
+    var slug = pageSlug(a.getAttribute("href") || "");
+    if (slug && slug === here) a.classList.add("active");
   });
 
   mountPhoneLinks();
