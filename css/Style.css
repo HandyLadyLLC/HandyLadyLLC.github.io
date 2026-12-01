@@ -155,7 +155,9 @@ nav {
   cursor: pointer;
 }
 
-@media (max-width: 760px) {
+/* The row of links no longer fits below about 1000px: the button wraps
+   and crowds the logo. Use the phone menu from there down. */
+@media (max-width: 999px) {
   .nav-toggle { display: block; }
   .nav-links {
     display: none;
@@ -190,6 +192,12 @@ nav {
   .hero { grid-template-columns: 1fr; padding-top: 32px; text-align: center; }
   .hero-art { order: -1; margin: 0 auto; max-width: 260px; }
   .hero p { margin-left: auto; margin-right: auto; }
+}
+
+/* About intro keeps a wider text column on desktop. Kept out of the HTML
+   so it cannot override the single-column phone layout above. */
+@media (min-width: 761px) {
+  .hero.about-intro { grid-template-columns: 1.2fr .8fr; }
 }
 
 .hero h1 { font-size: clamp(1.9rem, 4.2vw, 2.6rem); }
@@ -258,6 +266,32 @@ nav {
   text-align: center;
 }
 
+/* Rates headline: one line while all three phrases fit, otherwise each
+   phrase on its own line. The threshold is the measured width of the
+   Fraunces heading, including the gaps between phrases. */
+.rates-headline-wrap { container-type: inline-size; }
+.rates-headline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.3em;
+}
+.rates-headline span { white-space: nowrap; }
+.page-hero .rates-lead {
+  max-width: none;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  color: var(--ink-soft);
+}
+@container (max-width: 586px) {
+  .rates-headline {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
 /* accent band — a warm purple wash to separate this section from the page,
    without ever going back to a bright white panel */
 .strip {
@@ -293,6 +327,16 @@ nav {
 .card h3 { font-size: 1.35rem; text-align: center; margin-bottom: 8px; }
 .card p { color: var(--ink-soft); font-size: .98rem; margin-bottom: 0; }
 .card p + p { margin-top: 0.8em; }
+.card .rate-price {
+  font-family: var(--font-mono);
+  font-size: clamp(1.65rem, 4vw, 2rem);
+  color: var(--brand);
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 0.35em;
+}
+.card .rate-note { text-wrap: balance; }
+.card .policy-label { font-weight: 600; color: var(--ink); }
 
 /* tool tag chips used on services page */
 .tag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -321,62 +365,6 @@ nav {
     margin-right: auto;
     text-align: center;
 }
-
-/* ==========================================================================
-   Work-order ticket (rates page signature element)
-   ========================================================================== */
-.ticket {
-  background: var(--surface);
-  border: 1.5px dashed var(--brand);
-  border-radius: var(--radius);
-  padding: 32px;
-  position: relative;
-}
-
-.ticket::before,
-.ticket::after {
-  content: "";
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 1.5px dashed var(--brand);
-  top: 50%;
-  transform: translateY(-50%);
-}
-.ticket::before { left: -12px; }
-.ticket::after { right: -12px; }
-
-.ticket-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-bottom: 1px dashed var(--line);
-  padding-bottom: 14px;
-  margin-bottom: 18px;
-  font-family: var(--font-mono);
-  color: var(--ink-soft);
-}
-
-.ticket-rate {
-  font-family: var(--font-mono);
-  font-size: 2.6rem;
-  color: var(--brand);
-}
-.ticket-rate span { font-size: 1rem; color: var(--ink-soft); }
-
-.line-item {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line-soft);
-  font-size: .98rem;
-}
-.line-item:last-child { border-bottom: none; }
-.line-item dt { color: var(--ink); font-weight: 600; }
-.line-item dd { margin: 0; color: var(--ink-soft); text-align: right; }
 
 /* schedule table */
 .schedule { width: 100%; border-collapse: collapse; font-size: .98rem; }
