@@ -277,6 +277,14 @@ nav {
   column-gap: 0.3em;
 }
 .rates-headline span { white-space: nowrap; }
+.page-hero .rates-lead {
+  max-width: none;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  color: var(--ink-soft);
+}
 @container (max-width: 586px) {
   .rates-headline {
     flex-direction: column;
