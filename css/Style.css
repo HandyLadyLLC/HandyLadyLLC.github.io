@@ -393,6 +393,143 @@ nav {
 }
 .schedule th { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 
+/* Schedule calendar. Always dark, even when the visitor's system is set to light. */
+.schedule-card {
+  padding: 0;
+  overflow: hidden;
+  background: #000000;
+  border-color: #2a2a2a;
+}
+.schedule-fallback {
+  background: #000000;
+  padding: 10px;
+}
+#handy-calendar {
+  color-scheme: dark;
+  background: #000000;
+  padding: 12px 12px 22px;
+  font-family: var(--font-body);
+}
+#handy-calendar.fc {
+  --fc-page-bg-color: #000000;
+  --fc-neutral-bg-color: #141414;
+  --fc-neutral-text-color: #F1ECFA;
+  --fc-border-color: #2e2e2e;
+  --fc-today-bg-color: rgba(201, 166, 245, 0.16);
+  --fc-now-indicator-color: #F0B15B;
+  --fc-button-bg-color: #1a1a1a;
+  --fc-button-border-color: #3a3a3a;
+  --fc-button-text-color: #F1ECFA;
+  --fc-button-hover-bg-color: #2a2a2a;
+  --fc-button-hover-border-color: #C9A6F5;
+  --fc-button-active-bg-color: #5C4B78;
+  --fc-button-active-border-color: #C9A6F5;
+  --fc-event-bg-color: #C9A6F5;
+  --fc-event-border-color: #C9A6F5;
+  --fc-event-text-color: #211E2C;
+  --fc-list-event-hover-bg-color: #1a1a1a;
+  font-family: var(--font-body);
+  color: #F1ECFA;
+}
+#handy-calendar.fc-theme-standard td,
+#handy-calendar.fc-theme-standard th,
+#handy-calendar .fc-scrollgrid,
+#handy-calendar .fc-timegrid-slot,
+#handy-calendar .fc-timegrid-col,
+#handy-calendar .fc-timegrid-axis,
+#handy-calendar .fc-col-header-cell,
+#handy-calendar .fc-daygrid-day {
+  background: #000000;
+  border-color: #2e2e2e;
+}
+#handy-calendar .fc-toolbar-title,
+#handy-calendar .fc-col-header-cell-cushion,
+#handy-calendar .fc-timegrid-slot-label-cushion,
+#handy-calendar .fc-timegrid-axis-cushion,
+#handy-calendar .fc-daygrid-day-number {
+  color: #F1ECFA;
+}
+#handy-calendar .fc-toolbar.fc-header-toolbar {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#handy-calendar .fc-toolbar-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+#handy-calendar .fc-button {
+  background: #1a1a1a;
+  border: 1px solid #3a3a3a;
+  color: #F1ECFA;
+  font-family: var(--font-body);
+  font-weight: 600;
+  box-shadow: none;
+}
+#handy-calendar .fc-button:hover {
+  background: #2a2a2a;
+  border-color: #C9A6F5;
+  color: #ffffff;
+}
+#handy-calendar .fc-button:focus {
+  box-shadow: 0 0 0 2px rgba(201, 166, 245, 0.45);
+}
+#handy-calendar .fc-button-primary:not(:disabled).fc-button-active,
+#handy-calendar .fc-button-primary:not(:disabled):active {
+  background: #5C4B78;
+  border-color: #C9A6F5;
+  color: #ffffff;
+}
+#handy-calendar .fc-timegrid-col.fc-day-today,
+#handy-calendar .fc-daygrid-day.fc-day-today {
+  background: rgba(201, 166, 245, 0.16);
+}
+#handy-calendar .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion {
+  color: #C9A6F5;
+}
+#handy-calendar .fc-event,
+#handy-calendar .fc-timegrid-event,
+#handy-calendar .fc-daygrid-event {
+  background: #C9A6F5;
+  border-color: #C9A6F5;
+  color: #211E2C;
+}
+#handy-calendar .fc-event-title,
+#handy-calendar .fc-event-time {
+  color: #211E2C;
+  font-weight: 700;
+}
+#handy-calendar .fc-timegrid-slot {
+  height: 1.7em;
+}
+#handy-calendar .fc-timegrid-slots { position: relative; }
+#handy-calendar .schedule-close-label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 4.5em;
+  bottom: -1.15em;
+  transform: none;
+  text-align: right;
+  padding-right: 8px;
+  box-sizing: border-box;
+  color: #F1ECFA;
+  font-size: 0.85em;
+  line-height: 1;
+  pointer-events: none;
+}
+#handy-calendar .fc-scroller {
+  overflow: visible !important;
+}
+#handy-calendar .fc-scroller-harness {
+  overflow: visible;
+}
+@media (max-width: 700px) {
+  #handy-calendar .fc-toolbar-title { font-size: 1.05rem; }
+  #handy-calendar { padding: 8px 6px 22px; }
+}
+
 /* faq */
 details.faq-item {
   background: var(--surface);
